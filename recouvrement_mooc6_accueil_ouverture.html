@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Présentation de la journée — MOOC 6 Successions</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 6 · Successions <span>/</span> Présentation</div><h1>Présentation de la journée</h1><p class="sous">Recouvrer quand le débiteur est décédé</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>De quoi parle ce module ?</h2>
+<div class="carte"><p>Ce module traite des dossiers dont le débiteur est <b>décédé</b>. Le décès n'efface pas la dette : il en change le débiteur. Le module vous donne les repères pour retrouver les bons interlocuteurs, comprendre le choix des héritiers, agir dans les délais, récupérer le véhicule, faire jouer les garanties et, à défaut, sortir proprement le dossier.</p>
+<div class="enc"><span class="t">Public</span>Collaborateurs gestionnaires, non-juristes. Le module ne fait pas de vous un spécialiste des successions : il vous donne une méthode.</div></div>
+<h2><span class="num">2 ·</span>Ce que vous saurez faire à la fin</h2>
+<div class="carte"><div class="tri">
+<div><div class="h">Vérifier d'abord</div>Assurance décès, co-emprunteur, caution, hypothèque : les pistes qui ne dépendent pas de la succession.</div>
+<div><div class="h">Agir dans les délais</div>Sommer les héritiers, déclarer la créance à temps, résilier la location sans attendre.</div>
+<div><div class="h">Clôturer proprement</div>Ne passer en perte qu'une fois les leviers épuisés, documentés et l'outil mis à jour.</div>
+</div></div>
+<h2><span class="num">3 ·</span>Le parcours</h2>
+<div class="carte"><table><thead><tr><th>Séquence</th><th>Contenu</th></tr></thead><tbody>
+<tr><td><b>Ouverture</b></td><td>Présentation du module · capsule d'introduction · lexique</td></tr>
+<tr><td><b>1</b></td><td>La dette ne meurt pas avec le débiteur · capsule et exercice</td></tr>
+<tr><td><b>2</b></td><td>L'option des héritiers et les délais · capsule, schéma et exercice</td></tr>
+<tr><td><b>3</b></td><td>Retrouver les bons interlocuteurs · capsule et exercice</td></tr>
+<tr><td><b>4</b></td><td>Dossier auto, dossier rachat · capsule et exercice</td></tr>
+<tr><td><b>5</b></td><td>Co-emprunteur, caution, assurance · capsule et exercice</td></tr>
+<tr><td><b>6</b></td><td>Classer et passer en perte · capsule et exercice</td></tr>
+<tr><td><b>Clôture</b></td><td>QCM final · aide-mémoire · votre avis</td></tr>
+</tbody></table><p>Durée : environ deux heures.</p></div>
+<h2><span class="num">4 ·</span>Comment travailler</h2>
+<div class="carte"><div class="duo">
+<div><div class="h">Les capsules</div>Regardez-les en entier : c'est la condition pour passer à la suite. Les délais à retenir sont rassemblés dans l'aide-mémoire.</div>
+<div><div class="h">Les exercices</div>Ils ne sont pas notés : ce sont des entraînements. Une fois validées, vos réponses sont figées et la correction s'affiche.</div>
+</div>
+<div class="enc ci"><span class="t">Le QCM final</span>Quatorze questions sur l'ensemble du module, formulées autrement que dans les exercices. Un seul essai ; 70 % de bonnes réponses pour valider.</div>
+<div class="enc al"><span class="t">Une famille endeuillée</span>Derrière chaque dossier, il y a un deuil. La méthode de ce module sert aussi à éviter les relances inutiles : on vérifie d'abord ce qui peut solder le dossier sans solliciter la famille.</div></div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
